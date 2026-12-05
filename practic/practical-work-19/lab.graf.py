@@ -1,6 +1,4 @@
-# -*- coding: utf-8 -*-
-"""Лабораторная работа «Графы». Запуск: python lab_graphs.py            (ФИО по умолчанию — БЕЛОСЛУДЦЕВА ВАЛЕРИЯ)
-        python lab_graphs.py "ФАМИЛИЯ ИМЯ"  (любое другое ФИО)"""
+
 import sys, time, random
 from collections import deque
 
@@ -8,7 +6,7 @@ ALPHA = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"
 def pos(ch): return ALPHA.index(ch) + 1          # А=1, Б=2, ...
 INF = float('inf')
 
-# ---------- Этап 2. Построение графа ----------
+# Этап 2. Построение графа 
 def build_graph(text):
     words = text.upper().split()
     edges = set()
@@ -35,7 +33,7 @@ def incidence(V, E):
     for j, (a, b) in enumerate(E): H[idx[a]][j] = H[idx[b]][j] = 1
     return H
 
-# ---------- Этап 3. Обходы ----------
+# Этап 3. Обходы 
 def dfs_all(adj, V):
     """Алгоритм 7.1. Возвращает порядок, счётчик просмотров, родителей."""
     seen, order, cnt, parent = {v: False for v in V}, [], [0], {}
@@ -78,7 +76,7 @@ def chain(parent, t):
     while t is not None: p.append(t); t = parent[t]
     return p[::-1]
 
-# ---------- Этап 4. Флойд ----------
+#  Этап 4. Флойд 
 def weight_matrix(V, E):
     n, idx = len(V), {v: i for i, v in enumerate(V)}
     C = [[INF]*n for _ in range(n)]
@@ -109,7 +107,7 @@ def shortest(V, C, nxt, a, b):
         i = nxt[i][j]; path.append(V[i])
     return C[idx[a]][idx[b]], path
 
-# ---------- Этап 5. Эйлеровость ----------
+#  Этап 5. Эйлеровость 
 def euler_check(adj):
     odd = [v for v in adj if len(adj[v]) % 2]
     V = list(adj); order, _, _ = dfs_from(adj, V, V[0])
@@ -121,7 +119,7 @@ def euler_check(adj):
 def show(M):
     for r in M: print(" ".join("%3s" % ("∞" if x == INF else x) for x in r))
 
-# ---------- Эксперименты ----------
+#  Эксперименты 
 def prefix_graph(text, n):
     """Граф по минимальному префиксу текста, содержащему n уникальных букв."""
     seen, out = set(), ""
